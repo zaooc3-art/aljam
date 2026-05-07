@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الجمع الغفير</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg2: #f7f8fc;
+      --primary: #1a3c6e;
+      --accent: #c9841a;
+      --accent2: #e8a82a;
+      --text: #1a2340;
+      --muted: #6b7a99;
+      --border: #e2e8f0;
+      --card: #ffffff;
+      --shadow: 0 4px 24px rgba(26,60,110,0.08);
+    }
+
+```
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.93);
+  backdrop-filter: blur(16px);
+  border-bottom: 2px solid var(--border);
+  box-shadow: 0 2px 16px rgba(26,60,110,0.07);
+}
+
+.nav-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.hamburger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2.5px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.nav-overlay.open { opacity: 1; pointer-events: all; }
+
+.nav-drawer {
+  position: fixed;
+  top: 0; right: 0;
+  width: 230px;
+  height: 100%;
+  background: #fff;
+  z-index: 160;
+  padding: 5rem 1.2rem 2rem;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+  box-shadow: -4px 0 30px rgba(26,60,110,0.12);
+}
+
+.nav-drawer.open { transform: translateX(0); }
+
+.nav-links { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.nav-links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  display: block;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover { background: var(--primary); color: #fff; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 5rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, #eaf1fb 0%, #fff8ee 55%, #f0faf4 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,132,26,0.1), transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,60,110,0.09), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-emblem {
+  width: 120px; height: 120px;
+  margin-bottom: 2rem;
+  animation: popIn 0.8s cubic-bezier(.34,1.56,.64,1) both;
+  filter: drop-shadow(0 8px 20px rgba(201,132,26,0.2));
+  position: relative; z-index: 1;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.hero-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  color: var(--primary);
+  line-height: 1.15;
+  animation: fadeUp 0.8s ease 0.2s both;
+  position: relative; z-index: 1;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 0.35rem 1.2rem;
+  border-radius: 50px;
+  margin: 1rem 0 1.8rem;
+  animation: fadeUp 0.8s ease 0.3s both;
+  position: relative; z-index: 1;
+}
+
+.hero-divider {
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  margin: 0 auto 2rem;
+  animation: fadeUp 0.8s ease 0.35s both;
+  position: relative; z-index: 1;
+}
+
+.hero-quote {
+  max-width: 660px;
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 2.1;
+  color: #3a4a6b;
+  background: rgba(255,255,255,0.8);
+  border-right: 4px solid var(--accent);
+  padding: 1.5rem 1.8rem;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.8s ease 0.45s both;
+  position: relative; z-index: 1;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTIONS */
+.section-wrap {
+  padding: 5rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-header { text-align: center; margin-bottom: 3rem; }
+
+.section-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), #2a5aaa);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 0.9rem;
+}
+
+.section-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  color: var(--primary);
+}
+
+.section-line {
+  width: 50px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  margin: 0.8rem auto 0;
+}
+
+/* COMMITTEES */
+.committees-bg {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.committees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.3rem;
+}
+
+.committee-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.8rem;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  box-shadow: var(--shadow);
+}
+
+.committee-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 40px rgba(26,60,110,0.13);
+  border-color: var(--accent2);
+}
+
+.committee-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.committee-icon-wrap {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.icon-blue  { background: #eaf1fb; }
+.icon-red   { background: #fdeaea; }
+.icon-amber { background: #fdf6e3; }
+.icon-green { background: #e6f9ee; }
+
+.committee-name {
+  font-family: 'Amiri', serif;
+  font-size: 1.15rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.committee-members-label {
+  font-size: 0.68rem;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.member-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #eaf1fb, #ddeeff);
+  border: 1px solid #c0d4f0;
+  color: var(--primary);
+  font-size: 0.82rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 50px;
+  margin: 0.2rem;
+  font-weight: 700;
+}
+
+/* NEWS */
+.news-empty {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  border: 2px dashed #d0dced;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.news-empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.45; }
+.news-empty-text { color: var(--muted); font-size: 1rem; }
+
+/* CONTACT */
+.contact-bg {
+  background: linear-gradient(135deg, #eaf1fb 0%, #fff8ee 100%);
+  border-top: 1px solid var(--border);
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow);
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.contact-card p { color: var(--muted); font-size: 0.95rem; text-align: center; line-height: 1.9; }
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: linear-gradient(135deg, #1a7a3c, #25a244);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(37,162,68,0.3);
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(37,162,68,0.45);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 1.8rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.82rem;
+  background: #fff;
+}
+
+footer span { color: var(--primary); font-weight: 700; }
+```
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-title">الجمع الغفير</div>
+    <button class="hamburger" id="menuBtn" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-overlay" id="overlay" onclick="closeMenu()"></div>
+  <div class="nav-drawer" id="drawer">
+    <ul class="nav-links">
+      <li><a href="#about"      onclick="closeMenu()">عن المنصة</a></li>
+      <li><a href="#news"       onclick="closeMenu()">الأخبار</a></li>
+      <li><a href="#committees" onclick="closeMenu()">اللجان</a></li>
+      <li><a href="#contact"    onclick="closeMenu()">التواصل</a></li>
+    </ul>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('menuBtn').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+      document.getElementById('drawer').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('menuBtn').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+    }
+  </script>
+
+  <div class="hero" id="about">
+    <div class="hero-emblem">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer circle border -->
+        <circle cx="60" cy="60" r="57" stroke="#1a3c6e" stroke-width="2" stroke-dasharray="6 3"/>
+        <!-- Night sky background -->
+        <circle cx="60" cy="60" r="54" fill="#0d1b3e"/>
+        <!-- Stars -->
+        <circle cx="25" cy="22" r="1" fill="white" opacity="0.8"/>
+        <circle cx="38" cy="15" r="0.8" fill="white" opacity="0.6"/>
+        <circle cx="55" cy="12" r="1.2" fill="white" opacity="0.9"/>
+        <circle cx="70" cy="18" r="0.8" fill="white" opacity="0.7"/>
+        <circle cx="85" cy="14" r="1" fill="white" opacity="0.8"/>
+        <circle cx="95" cy="25" r="0.7" fill="white" opacity="0.6"/>
+        <circle cx="18" cy="35" r="0.8" fill="white" opacity="0.5"/>
+        <circle cx="100" cy="38" r="0.9" fill="white" opacity="0.7"/>
+        <circle cx="30" cy="42" r="0.6" fill="white" opacity="0.5"/>
+        <circle cx="92" cy="48" r="0.7" fill="white" opacity="0.6"/>
+        <!-- Moon -->
+        <circle cx="82" cy="28" r="10" fill="#e8dfc0"/>
+        <circle cx="86" cy="25" r="8.5" fill="#0d1b3e"/>
+        <!-- Ground -->
+        <ellipse cx="60" cy="88" rx="50" ry="18" fill="#5c3a1e"/>
+        <ellipse cx="60" cy="85" rx="50" ry="14" fill="#7a4a22"/>
+        <!-- Fire glow -->
+        <ellipse cx="60" cy="75" rx="12" ry="6" fill="#c9841a" opacity="0.3"/>
+        <!-- Fire -->
+        <path d="M56 78 Q58 68 60 72 Q62 65 64 78 Q62 80 60 79 Q58 80 56 78Z" fill="#e8a82a"/>
+        <path d="M57 78 Q59 71 60 74 Q61 69 63 78 Q61 79 60 78.5 Q59 79 57 78Z" fill="#ff6b1a"/>
+        <path d="M58.5 78 Q60 73 61.5 78 Q60.5 79 60 78.8 Q59.5 79 58.5 78Z" fill="#fff0a0"/>
+        <!-- Smoke -->
+        <path d="M60 66 Q57 60 60 54 Q63 48 60 42" stroke="white" stroke-width="1" opacity="0.2" fill="none" stroke-linecap="round"/>
+        <path d="M60 66 Q63 59 61 53 Q59 47 62 41" stroke="white" stroke-width="0.8" opacity="0.15" fill="none" stroke-linecap="round"/>
+        <!-- Person left far -->
+        <ellipse cx="30" cy="80" rx="5" ry="3" fill="#3a2010"/>
+        <path d="M30 77 Q28 72 30 70 Q32 72 30 77Z" fill="#2a1808"/>
+        <circle cx="30" cy="69" r="2.5" fill="#c9a07a"/>
+        <!-- Person left near -->
+        <ellipse cx="44" cy="82" rx="5.5" ry="3" fill="#3a2010"/>
+        <path d="M44 79 Q42 73 44 71 Q46 73 44 79Z" fill="#2a1808"/>
+        <circle cx="44" cy="70" r="2.5" fill="#c9a07a"/>
+        <!-- Person right near -->
+        <ellipse cx="76" cy="82" rx="5.5" ry="3" fill="#3a2010"/>
+        <path d="M76 79 Q74 73 76 71 Q78 73 76 79Z" fill="#2a1808"/>
+        <circle cx="76" cy="70" r="2.5" fill="#c9a07a"/>
+        <!-- Person right far -->
+        <ellipse cx="90" cy="80" rx="5" ry="3" fill="#3a2010"/>
+        <path d="M90 77 Q88 72 90 70 Q92 72 90 77Z" fill="#2a1808"/>
+        <circle cx="90" cy="69" r="2.5" fill="#c9a07a"/>
+        <!-- Dallah (coffee pot) -->
+        <path d="M57 83 Q55 80 56 78 Q58 77 60 78 Q62 77 64 78 Q65 80 63 83Z" fill="#8a7040"/>
+        <!-- Trees hint -->
+        <path d="M14 75 Q16 60 18 55 Q20 60 22 75Z" fill="#1a3c1a" opacity="0.7"/>
+        <path d="M98 75 Q100 60 102 55 Q104 60 106 75Z" fill="#1a3c1a" opacity="0.7"/>
+        <!-- Inner glow ring -->
+        <circle cx="60" cy="60" r="54" stroke="#c9841a" stroke-width="0.8" opacity="0.3" fill="none"/>
+      </svg>
+    </div>
+    <h1 class="hero-title">الجمع الغفير</h1>
+    <div class="hero-badge">المنصة الرسمية</div>
+    <div class="hero-divider"></div>
+    <p class="hero-quote">
+      الأخ الكائد يقود السفينةَ إلى بر الأمان بحكمةٍ راسخة وعزيمةٍ لا تلين،
+      فهو نبراسُ الجمع ومرساةُ الثقة، يذود عن مسيرتنا ويرسم لنا طريق
+      المجد بخطىً ثابتة نحو الغد المُشرق.
+    </p>
+  </div>
+
+  <div id="news" style="background:#fff">
+    <div class="section-wrap">
+      <div class="section-header">
+        <h2 class="section-title">آخر الأخبار</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="news-empty">
+        <div class="news-empty-icon">📰</div>
+        <p class="news-empty-text">لا توجد أخبار حتى الآن — تابعونا قريباً</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="committees-bg" id="committees">
+    <div class="section-wrap">
+      <div class="section-header">
+        <h2 class="section-title">اللجان</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="committees-grid">
+
+```
+    <div class="committee-card">
+      <div class="committee-card-top">
+        <div class="committee-icon-wrap icon-amber">🏗️</div>
+        <div class="committee-name">لجنة الأشغال</div>
+      </div>
+      <span class="committee-members-label">الأعضاء</span>
+      <div>
+        <span class="member-tag">ماريو</span>
+        <span class="member-tag">أبو زنيفر</span>
+      </div>
+    </div>
+
+    <div class="committee-card">
+      <div class="committee-card-top">
+        <div class="committee-icon-wrap icon-green">⚡</div>
+        <div class="committee-name">لجنة الطاقة</div>
+      </div>
+      <span class="committee-members-label">الأعضاء</span>
+      <div>
+        <span class="member-tag">ماريو</span>
+        <span class="member-tag">تويتي</span>
+        <span class="member-tag">أبو زنيفر</span>
+      </div>
+    </div>
+
+    <div class="committee-card">
+      <div class="committee-card-top">
+        <div class="committee-icon-wrap icon-red">🔍</div>
+        <div class="committee-name">لجنة البحث والإنقاذ</div>
+      </div>
+      <span class="committee-members-label">الأعضاء</span>
+      <div>
+        <span class="member-tag">درايمون</span>
+      </div>
+    </div>
+
+    <div class="committee-card">
+      <div class="committee-card-top">
+        <div class="committee-icon-wrap icon-blue">⚖️</div>
+        <div class="committee-name">لجنة الأخلاقيات</div>
+      </div>
+      <span class="committee-members-label">الأعضاء</span>
+      <div>
+        <span class="member-tag">درايمون</span>
+        <span class="member-tag">تويتي</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="contact-bg" id="contact">
+    <div class="section-wrap">
+      <div class="section-header">
+        <h2 class="section-title">معلومات التواصل</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-card">
+        <p>انضم إلى مجموعة الجمع الغفير على واتساب وكن جزءاً من المسيرة</p>
+        <a class="whatsapp-btn" href="https://chat.whatsapp.com/FjftzO2REgCEt0zlBEM55h?mode=gi_t" target="_blank" rel="noopener">
+          💬 &nbsp; انضم للمجموعة على واتساب
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© ١٤٤٦ هـ &nbsp;|&nbsp; <span>الجمع الغفير</span> &nbsp;|&nbsp; جميع الحقوق محفوظة</p>
+  </footer>
+
+</body>
+</html>
